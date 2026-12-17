@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="enabled">Ucz się i stosuj moją jasność</string>
+    <string name="status_unsupported">Ta wersja Androida nie ma interfejsu konfiguracji jasności (potrzebny Android 9 lub nowszy z jasnością automatyczną).</string>
+    <string name="status_no_permission">LuxAdapt potrzebuje dwóch uprawnień, które Android daje tylko aplikacjom systemowym albo przez debugowanie USB.</string>
+    <string name="permission_help">Podłącz telefon do komputera z włączonym debugowaniem USB i uruchom raz:</string>
+    <string name="copy_command">Kopiuj polecenie</string>
+    <string name="status_error">Błąd: %1$s</string>
+    <string name="status_disabled">Wyłączone — działa fabryczna krzywa jasności.</string>
+    <string name="status_collecting">Nauka: przesuwaj suwak jasności, gdy ekran jest za jasny albo za ciemny. Krzywa zmieni się po %1$d poprawkach.</string>
+    <string name="status_active">Aktywne. Przy typowym świetle w pomieszczeniu (50 lx): fabrycznie %1$.0f nitów, Twoja krzywa teraz %2$.1f nita.</string>
+    <string name="legend">Przerywana: krzywa fabryczna. Ciągła: Twoja krzywa na tę godzinę. Kropki: Twoje poprawki (bledsze = starsze; czerwony okrąg = pominięta jako omyłka). Słupki: o ile ciemniej (w dół) albo jaśniej (w górę) wolisz o danej porze dnia.</string>
+    <string name="chart_hours">pora dnia</string>
+    <string name="stats_corrections">Zapisane poprawki: %1$d, użyte: %2$d, pominięte jako omyłki: %3$d.</string>
+    <string name="stats_error">Typowe chybienie przy Twoich poprawkach — krzywa fabryczna: %1$s, nauczona: %2$s.</string>
+    <string name="stats_next">Następna aktualizacja: %1$s.</string>
+    <string name="stats_auto_off">Jasność automatyczna jest wyłączona w ustawieniach — krzywa działa tylko przy włączonej.</string>
+    <string name="learn_now">Ucz teraz</string>
+    <string name="restore_factory">Krzywa fabryczna</string>
+    <string name="how_it_works">Android zapisuje każde przesunięcie suwaka jasności przy włączonej jasności automatycznej. LuxAdapt czyta ten zapis, przechowuje go na telefonie i dopasowuje Twoją krzywą: jak jasny ma być ekran przy danym świetle i jak to się zmienia z porą dnia. Krzywa trafia do automatycznej jasności Androida, która działa dalej jak zwykle — suwak zostaje tam, gdzie go ustawisz, aż zmieni się światło, a dzisiejsza poprawka kształtuje jutro. Przy świetle, którego nigdy nie poprawiano, zostaje jasność fabryczna. Nic nie opuszcza telefonu; aplikacja nie ma dostępu do sieci.</string>
+    <string name="diagnostics">Diagnostyka</string>
+</resources>

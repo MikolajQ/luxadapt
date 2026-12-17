@@ -1,0 +1,26 @@
+// Build as a privileged system app inside an AOSP / LineageOS tree
+// (e.g. clone to packages/apps/LuxAdapt and add `PRODUCT_PACKAGES += LuxAdapt`).
+// The same sources build with Gradle for F-Droid; system APIs are called by reflection.
+
+android_app {
+    name: "LuxAdapt",
+    srcs: ["app/src/main/java/**/*.java"],
+    resource_dirs: ["app/src/main/res"],
+    manifest: "app/src/main/AndroidManifest.xml",
+    sdk_version: "current",
+    min_sdk_version: "28",
+    target_sdk_version: "36",
+    privileged: true,
+    system_ext_specific: true,
+    optimize: {
+        enabled: false,
+    },
+    required: ["privapp_permissions_luxadapt"],
+}
+
+prebuilt_etc {
+    name: "privapp_permissions_luxadapt",
+    src: "aosp/privapp-permissions-luxadapt.xml",
+    sub_dir: "permissions",
+    system_ext_specific: true,
+}

@@ -1,0 +1,20 @@
+Android's automatic brightness follows a curve chosen by the phone maker. If you keep pulling the slider down (or up), plain Android forgets it: your correction lasts until the light changes, then the factory curve is back. Pixel phones fix this with a closed-source learning component; AOSP-based systems such as LineageOS have none.
+
+LuxAdapt is that missing piece, open source:
+
+* reads the corrections Android already records every time you move the brightness slider with automatic brightness on, and keeps them on the phone;
+* fits your own curve — how bright you want the screen at each light level — and how that shifts with the time of day (many people want a dimmer screen in the evening at the same light);
+* hands the curve to Android's own automatic brightness, which keeps working as usual; light levels you never corrected keep the factory brightness, so sunlight stays readable;
+* ignores slips of the slider; recent corrections count more, so it follows you when your preferences change;
+* shows the factory and learned curves, your corrections, and how far each curve misses them.
+
+No background service and no wake-ups: it updates when the phone is awake anyway. No network permission — nothing leaves the phone.
+
+<b>Permissions.</b> Setting the brightness curve is a system API guarded by two permissions (CONFIGURE_DISPLAY_BRIGHTNESS and BRIGHTNESS_SLIDER_USAGE). Android grants them to privileged system apps, or once over USB debugging:
+
+<tt>adb shell pm grant io.github.mikolajq.luxadapt android.permission.CONFIGURE_DISPLAY_BRIGHTNESS</tt>
+<tt>adb shell pm grant io.github.mikolajq.luxadapt android.permission.BRIGHTNESS_SLIDER_USAGE</tt>
+
+No root needed. ROM builders can include it as a privileged app (Android.bp and privapp-permissions file in the source).
+
+Requires Android 9 or newer and a light sensor.

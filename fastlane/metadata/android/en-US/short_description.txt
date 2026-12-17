@@ -1,0 +1,1 @@
+Automatic brightness that learns how bright you like your screen

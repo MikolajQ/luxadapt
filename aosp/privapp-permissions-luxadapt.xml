@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<permissions>
+    <privapp-permissions package="io.github.mikolajq.luxadapt">
+        <permission name="android.permission.BRIGHTNESS_SLIDER_USAGE" />
+        <permission name="android.permission.CONFIGURE_DISPLAY_BRIGHTNESS" />
+    </privapp-permissions>
+</permissions>

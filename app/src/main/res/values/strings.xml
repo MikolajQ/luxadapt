@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">LuxAdapt</string>
+    <string name="enabled">Learn and apply my brightness</string>
+    <string name="status_unsupported">This Android version does not offer the brightness configuration API (Android 9 or newer with automatic brightness is required).</string>
+    <string name="status_no_permission">LuxAdapt needs two permissions that Android only grants to system apps or over USB debugging.</string>
+    <string name="permission_help">Connect the phone to a computer with USB debugging on and run once:</string>
+    <string name="copy_command">Copy command</string>
+    <string name="status_error">Error: %1$s</string>
+    <string name="status_disabled">Off — the factory brightness curve is in use.</string>
+    <string name="status_collecting">Learning: adjust the brightness slider when the screen is too bright or too dark. The curve changes after %1$d corrections.</string>
+    <string name="status_active">Active. At typical indoor light (50 lx): factory %1$.0f nits, yours now %2$.1f nits.</string>
+    <string name="legend">Dashed: factory curve. Solid: your curve for this hour. Dots: your corrections (fainter = older; red ring = ignored as a slip). Bars: how much dimmer (down) or brighter (up) you like each hour of the day.</string>
+    <string name="chart_hours">time of day</string>
+    <string name="stats_corrections">Corrections stored: %1$d, used: %2$d, ignored as slips: %3$d.</string>
+    <string name="stats_error">Typical miss at your corrections — factory curve: %1$s, learned curve: %2$s.</string>
+    <string name="stats_next">Next update: %1$s.</string>
+    <string name="stats_auto_off">Automatic brightness is off in system settings — the curve is only used when it is on.</string>
+    <string name="learn_now">Learn now</string>
+    <string name="restore_factory">Factory curve</string>
+    <string name="how_it_works">Android records every time you move the brightness slider while automatic brightness is on. LuxAdapt reads that record, keeps it on the phone, and fits your own curve: how bright you want the screen at each light level, and how that shifts with the time of day. The curve is handed to Android\'s automatic brightness, which keeps working as usual — so the slider stays where you leave it until the light changes, and a correction you make today shapes tomorrow. Light levels you never corrected keep the factory brightness. Nothing leaves the phone; there is no network permission.</string>
+    <string name="diagnostics">Diagnostics</string>
+</resources>
