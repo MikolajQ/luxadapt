@@ -1,0 +1,20 @@
+Jasność automatyczna w Androidzie trzyma się krzywej wybranej przez producenta telefonu. Jeśli ciągle ściągasz suwak w dół (albo w górę), zwykły Android o tym zapomina: poprawka trwa do zmiany światła, potem wraca krzywa fabryczna. Telefony Pixel mają do tego zamknięty komponent uczący się; systemy oparte na AOSP, takie jak LineageOS, nie mają żadnego.
+
+LuxAdapt to brakujący element, z otwartym kodem:
+
+* czyta poprawki, które Android i tak zapisuje przy każdym przesunięciu suwaka przy włączonej jasności automatycznej, i przechowuje je na telefonie;
+* dopasowuje Twoją krzywą — jak jasny ma być ekran przy danym świetle — oraz to, jak zmienia się ona z porą dnia (wiele osób woli wieczorem ciemniejszy ekran przy tym samym świetle);
+* przekazuje krzywą do automatycznej jasności Androida, która działa dalej jak zwykle; przy świetle, którego nigdy nie poprawiano, zostaje jasność fabryczna, więc w słońcu ekran pozostaje czytelny;
+* pomija omyłkowe ruchy suwaka; nowsze poprawki ważą więcej, więc nadąża za zmianą upodobań;
+* pokazuje krzywą fabryczną i nauczoną, Twoje poprawki oraz to, o ile każda z krzywych od nich odbiega.
+
+Bez usługi w tle i bez budzenia telefonu: aktualizuje się, gdy telefon i tak nie śpi. Bez dostępu do sieci — nic nie opuszcza telefonu.
+
+<b>Uprawnienia.</b> Ustawianie krzywej jasności to interfejs systemowy chroniony dwoma uprawnieniami (CONFIGURE_DISPLAY_BRIGHTNESS i BRIGHTNESS_SLIDER_USAGE). Android przyznaje je uprzywilejowanym aplikacjom systemowym albo jednorazowo przez debugowanie USB:
+
+<tt>adb shell pm grant io.github.mikolajq.luxadapt android.permission.CONFIGURE_DISPLAY_BRIGHTNESS</tt>
+<tt>adb shell pm grant io.github.mikolajq.luxadapt android.permission.BRIGHTNESS_SLIDER_USAGE</tt>
+
+Root nie jest potrzebny. Autorzy ROM-ów mogą dołączyć aplikację jako uprzywilejowaną (w źródłach są Android.bp i plik privapp-permissions).
+
+Wymaga Androida 9 lub nowszego i czujnika światła.
