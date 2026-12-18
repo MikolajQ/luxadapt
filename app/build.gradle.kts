@@ -14,6 +14,20 @@ android {
         versionName = "0.1.0"
     }
 
+    // Release signing from the environment (LUXADAPT_KEYSTORE, …); without it the release APK
+    // stays unsigned, as F-Droid's build server expects.
+    val keystore = System.getenv("LUXADAPT_KEYSTORE")
+    if (!keystore.isNullOrBlank()) {
+        signingConfigs {
+            create("release") {
+                storeFile = file(keystore)
+                storePassword = System.getenv("LUXADAPT_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("LUXADAPT_KEY_ALIAS")
+                keyPassword = System.getenv("LUXADAPT_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         debug {
             applicationIdSuffix = ".debug"
@@ -21,6 +35,7 @@ android {
         release {
             isMinifyEnabled = false
             vcsInfo.include = false // reproducible builds (F-Droid)
+            signingConfigs.findByName("release")?.let { signingConfig = it }
         }
     }
 

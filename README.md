@@ -32,6 +32,31 @@ weeks' corrections by ×1.2 on average, the factory curve by ×5.1.
 
 The model is plain Java (`Learner.java`) with JVM unit tests.
 
+## Install (F-Droid repository)
+
+Release builds are published in the author's own F-Droid repository (Android 9 or newer).
+
+<p align="center">
+  <a href="https://mikolajq.github.io/luxadapt/repo?fingerprint=256032AE5C0EC3BBE046FABA959B34B14E76F20964E63C498D56180C1B0F9D5A">
+    <img width="260" src="docs/fdroid-repo-qr.png" alt="QR code of the LuxAdapt F-Droid repository" />
+  </a>
+</p>
+
+Repository address:
+
+```
+https://mikolajq.github.io/luxadapt/repo?fingerprint=256032AE5C0EC3BBE046FABA959B34B14E76F20964E63C498D56180C1B0F9D5A
+```
+
+1. Install [F-Droid](https://f-droid.org/) or another client for F-Droid repositories, such as
+   Droid-ify or Neo Store.
+2. Scan the QR code with the phone, or in F-Droid open **Settings → Repositories → +** and paste
+   the address above. Menu names differ between clients and versions.
+3. Check that the fingerprint is
+   `256032AE5C0EC3BBE046FABA959B34B14E76F20964E63C498D56180C1B0F9D5A`, add the repository and
+   refresh.
+4. Search for **LuxAdapt**, install it, then grant the two permissions below.
+
 ## Permissions
 
 `CONFIGURE_DISPLAY_BRIGHTNESS` and `BRIGHTNESS_SLIDER_USAGE` are `signature|privileged|development`:
