@@ -119,6 +119,22 @@ public class LearnerTest {
     }
 
     @Test
+    public void indoorLimitCapsIndoorsAndLeavesSunlight() throws Exception {
+        Learner.Curve f = factory();
+        Learner.Curve c = Learner.fit(f, indoor(f, 40, 5, 12 * 60, 5), NOW, new Learner.Params()).curveForHour(12);
+        Learner.Curve l = Learner.limitIndoors(c, 60);
+        assertMonotonic(l);
+        assertTrue("limit matters in this test", c.nitsAt(100) > 100);
+        for (int k = 0; k < l.lux.length; k++) {
+            assertTrue(l.nits[k] <= c.nits[k]);
+            if (l.lux[k] <= 1000) assertTrue(l.nits[k] <= 60.01);
+            if (l.lux[k] >= 5000) assertEquals(c.nits[k], l.nits[k], 0f);
+        }
+        assertTrue("no limit = same curve", Learner.limitIndoors(c, 0) == c);
+        assertTrue("limit above the panel = same curve", Learner.limitIndoors(c, 1e5) == c);
+    }
+
+    @Test
     public void oldCorrectionsAreDropped() {
         Learner.Params p = new Learner.Params();
         List<Learner.Correction> cs = new ArrayList<>();

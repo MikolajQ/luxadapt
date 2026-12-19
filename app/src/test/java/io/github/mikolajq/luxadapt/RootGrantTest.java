@@ -33,9 +33,11 @@ public class RootGrantTest {
     }
 
     @Test
-    public void grantsBothPermissionsForTheUser() {
+    public void grantsPermissionsAndBackgroundForTheUser() {
         assertEquals("/system/bin/pm grant --user 10 x.y android.permission.CONFIGURE_DISPLAY_BRIGHTNESS"
-                + " && /system/bin/pm grant --user 10 x.y android.permission.BRIGHTNESS_SLIDER_USAGE",
+                + " && /system/bin/pm grant --user 10 x.y android.permission.BRIGHTNESS_SLIDER_USAGE"
+                + " && { /system/bin/dumpsys deviceidle whitelist +x.y"
+                + "; /system/bin/cmd appops set --user 10 x.y AUTO_REVOKE_PERMISSIONS_IF_UNUSED ignore; }",
                 RootGrant.script("x.y", 10));
     }
 

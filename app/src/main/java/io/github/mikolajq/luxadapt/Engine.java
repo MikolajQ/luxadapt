@@ -41,6 +41,7 @@ final class Engine {
         boolean api;
         boolean permitted;
         boolean enabled;
+        int limitNits;
         String error;
         Learner.Curve factory;
         Learner.Curve shown;
@@ -63,12 +64,25 @@ final class Engine {
         return prefs(ctx).getBoolean("enabled", true);
     }
 
+    /** Highest brightness indoors, nits; 0 = no limit. */
+    static int limitNits(Context ctx) {
+        return prefs(ctx).getInt("limit_nits", 0);
+    }
+
+    /** What to set for the hour: learned (or still factory) curve within the limit; null = factory as is. */
+    private static Learner.Curve target(Learner.Model m, boolean learned, int hour, int limitNits) {
+        Learner.Curve base = learned ? m.curveForHour(hour) : m.factory;
+        Learner.Curve limited = Learner.limitIndoors(base, limitNits);
+        return limited == m.factory ? null : limited;
+    }
+
     static synchronized Status run(Context ctx, String reason, Mode mode) {
         Status s = new Status();
         long now = System.currentTimeMillis();
         s.api = SystemBrightness.apiPresent();
         s.permitted = SystemBrightness.hasPermissions(ctx);
         s.enabled = enabled(ctx);
+        s.limitNits = limitNits(ctx);
         ZonedDateTime local = Instant.ofEpochMilli(now).atZone(ZoneId.systemDefault());
         s.hour = local.getHour();
         if (!s.api || !s.permitted) {
@@ -96,7 +110,7 @@ final class Engine {
             Learner.Curve lastApplied = decode(prefs(ctx).getString("applied", null));
             s.ours = current != null && Learner.distance(current, lastApplied) < 1e-3;
             boolean learned = m.used.size() >= MIN_CORRECTIONS;
-            Learner.Curve target = learned ? m.curveForHour(s.hour) : null;
+            Learner.Curve target = target(m, learned, s.hour, s.limitNits);
             s.shown = target != null ? target : s.factory;
             if (mode == Mode.PREVIEW) return s;
 
@@ -138,10 +152,11 @@ final class Engine {
                 prefs(ctx).edit().putString("applied", encode(current)).apply();
                 s.ours = true;
             }
-            s.nextRunMs = nextRun(m, learned, target, local, now);
+            s.nextRunMs = nextRun(m, learned, s.limitNits, target, local, now);
             schedule(ctx, s.nextRunMs);
-            DiagLog.write(ctx, String.format(Locale.ROOT, "%s: +%d corrections (%d used, %d outliers); %s; next %tR",
+            DiagLog.write(ctx, String.format(Locale.ROOT, "%s: +%d corrections (%d used, %d outliers)%s; %s; next %tR",
                     reason, added, m.used.size(), m.outliers(),
+                    s.limitNits > 0 ? "; indoor limit " + s.limitNits + " nits" : "",
                     change ? (target == null ? "factory curve" : "applied " + describe(target, s.factory))
                             : "unchanged", s.nextRunMs));
         } catch (Throwable t) {
@@ -153,14 +168,14 @@ final class Engine {
         return s;
     }
 
-    private static long nextRun(Learner.Model m, boolean learned, Learner.Curve target,
+    private static long nextRun(Learner.Model m, boolean learned, int limitNits, Learner.Curve target,
             ZonedDateTime local, long now) {
         long next = now + MAX_INTERVAL_MS;
         if (!learned) return next;
         ZonedDateTime hourStart = local.withMinute(0).withSecond(0).withNano(0);
         for (int d = 1; d <= 24; d++) {
             ZonedDateTime t = hourStart.plusHours(d);
-            if (Learner.distance(m.curveForHour(t.getHour()), target) > SAME) {
+            if (Learner.distance(target(m, true, t.getHour(), limitNits), target) > SAME) {
                 return Math.min(next, t.toInstant().toEpochMilli() + 5_000);
             }
         }

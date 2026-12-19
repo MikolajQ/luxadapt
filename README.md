@@ -30,6 +30,9 @@ weeks' corrections by ×1.2 on average, the factory curve by ×5.1.
   next hour where it differs, at most every 6 hours otherwise. A new curve is not applied within
   10 minutes of a manual correction while the screen is on, because applying it resets the slider.
 
+An optional limit caps the curve indoors (up to 1,000 lx) and fades out towards daylight (5,000 lx).
+It changes what is applied, not what is learned.
+
 The model is plain Java (`Learner.java`) with JVM unit tests.
 
 ## Install (F-Droid repository)
@@ -68,7 +71,7 @@ There are two ways to grant them after installing the app; either one is enough,
 
 1. **Rooted phone — no computer:** tap **Grant with root** in the app. Magisk asks for
    consent; KernelSU and APatch do not, so enable LuxAdapt in their manager (Superuser) first.
-   Root is used only for this one grant.
+   Root is used only for this and for the background exemptions below.
 
 2. **Without root — from a computer:** over USB debugging:
 
@@ -79,6 +82,18 @@ There are two ways to grant them after installing the app; either one is enough,
 
 ROM builders need neither: built as a privileged app (below), it gets both from
 `aosp/privapp-permissions-luxadapt.xml`.
+
+### Set and forget
+
+Android defers the alarms of apps nobody opens and, after some months, stops such apps. The root
+button takes care of both; otherwise the app shows an **Allow** button, or from a computer:
+
+```
+adb shell dumpsys deviceidle whitelist +io.github.mikolajq.luxadapt
+adb shell cmd appops set io.github.mikolajq.luxadapt AUTO_REVOKE_PERMISSIONS_IF_UNUSED ignore
+```
+
+Open the app once after installing; after that it needs no attention. Its alarms never wake the phone.
 
 The system APIs are called by reflection, so the same source builds against the public SDK with
 Gradle and inside a platform tree with Soong.

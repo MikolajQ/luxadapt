@@ -81,13 +81,60 @@
                 android:text="@string/copy_command" />
         </LinearLayout>
 
+        <LinearLayout
+            android:id="@+id/background_box"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/background_title"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/background_help"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <Button
+                android:id="@+id/background_allow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/background_allow" />
+        </LinearLayout>
+
         <Switch
             android:id="@+id/enabled"
+            android:saveEnabled="false"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
             android:minHeight="48dp"
             android:text="@string/enabled" />
+
+        <TextView
+            android:id="@+id/limit_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:labelFor="@+id/limit" />
+
+        <SeekBar
+            android:id="@+id/limit"
+            android:saveEnabled="false"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/limit_help"
+            android:textAppearance="?android:attr/textAppearanceSmall" />
 
         <io.github.mikolajq.luxadapt.CurveView
             android:id="@+id/chart"

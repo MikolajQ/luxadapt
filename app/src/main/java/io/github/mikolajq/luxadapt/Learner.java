@@ -288,6 +288,25 @@ public final class Learner {
         }
     }
 
+    /** Up to this much light the indoor limit applies in full … */
+    static final double INDOOR_LUX = 1000;
+    /** … and from here on (daylight) not at all; in between it rises smoothly. */
+    static final double OUTDOOR_LUX = 5000;
+
+    /** The curve kept at or below {@code limitNits} indoors; sunlight is not limited. 0 = no limit. */
+    public static Curve limitIndoors(Curve c, double limitNits) {
+        int n = c.lux.length;
+        double max = c.nits[n - 1];
+        if (!(limitNits > 0) || limitNits >= max) return c;
+        float[] nits = c.nits.clone();
+        for (int k = 0; k < n; k++) {
+            if (c.lux[k] >= OUTDOOR_LUX) break;
+            double t = Math.max(0, (u(c.lux[k]) - u(INDOOR_LUX)) / (u(OUTDOOR_LUX) - u(INDOOR_LUX)));
+            nits[k] = (float) Math.min(nits[k], limitNits * Math.pow(max / limitNits, t));
+        }
+        return new Curve(c.lux.clone(), nits);
+    }
+
     /** Largest |ln| difference between two curves on the same lux points. */
     public static double distance(Curve x, Curve y) {
         if (x == null || y == null || !Arrays.equals(x.lux, y.lux)) return Double.POSITIVE_INFINITY;

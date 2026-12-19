@@ -14,8 +14,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.concurrent.TimeUnit;
 
 /**
- * Grants the two permissions on a rooted phone, without a computer: one {@code su} call running the
- * same {@code pm grant} as over USB. Root is used for nothing else and never asked for unless the
+ * Grants the two permissions and the {@link Background} exemptions on a rooted phone, without a
+ * computer: one {@code su} call running the same commands as over USB. Root is used for nothing else and never asked for unless the
  * user taps the button. Whether the phone is rooted cannot be told beforehand — KernelSU and APatch
  * hide su from apps not enabled in their manager, and do not prompt.
  */
@@ -37,7 +37,10 @@ final class RootGrant {
 
     static String script(String pkg, int user) {
         String grant = "/system/bin/pm grant --user " + user + " " + pkg + " ";
-        return grant + SystemBrightness.PERM_CONFIGURE + " && " + grant + SystemBrightness.PERM_EVENTS;
+        return grant + SystemBrightness.PERM_CONFIGURE + " && " + grant + SystemBrightness.PERM_EVENTS
+                + " && { /system/bin/dumpsys deviceidle whitelist +" + pkg
+                + "; /system/bin/cmd appops set --user " + user + " " + pkg
+                + " AUTO_REVOKE_PERMISSIONS_IF_UNUSED ignore; }";
     }
 
     /** Runs {@code su -c script}; returns a one-line description of how it ended. */

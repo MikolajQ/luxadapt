@@ -5,7 +5,7 @@
     <string name="status_no_permission">LuxAdapt potrzebuje dwóch uprawnień, o które aplikacja nie może poprosić w zwykły sposób.</string>
     <string name="permission_ways">Można je nadać na dwa sposoby. Wystarczy jeden z nich, i tylko raz.</string>
     <string name="root_title">1. Telefon z rootem — bez komputera</string>
-    <string name="root_help">Dotknij przycisku. Magisk zapyta o zgodę. KernelSU i APatch nie pytają: najpierw włącz LuxAdapt w ich aplikacji (Superużytkownik). Root zostanie użyty tylko do nadania tych dwóch uprawnień.</string>
+    <string name="root_help">Dotknij przycisku. Magisk zapyta o zgodę. KernelSU i APatch nie pytają: najpierw włącz LuxAdapt w ich aplikacji (Superużytkownik). Root zostanie użyty tylko do nadania tych dwóch uprawnień i zgody na działanie w tle.</string>
     <string name="usb_title">2. Bez roota — z komputera</string>
     <string name="root_grant">Nadaj przez root</string>
     <string name="root_waiting">Czekam na dostęp do roota…</string>
@@ -25,5 +25,13 @@
     <string name="learn_now">Ucz teraz</string>
     <string name="restore_factory">Krzywa fabryczna</string>
     <string name="how_it_works">Android zapisuje każde przesunięcie suwaka jasności przy włączonej jasności automatycznej. LuxAdapt czyta ten zapis, przechowuje go na telefonie i dopasowuje Twoją krzywą: jak jasny ma być ekran przy danym świetle i jak to się zmienia z porą dnia. Krzywa trafia do automatycznej jasności Androida, która działa dalej jak zwykle — suwak zostaje tam, gdzie go ustawisz, aż zmieni się światło, a dzisiejsza poprawka kształtuje jutro. Przy świetle, którego nigdy nie poprawiano, zostaje jasność fabryczna. Nic nie opuszcza telefonu; aplikacja nie ma dostępu do sieci.</string>
+    <string name="background_title">Działanie bez otwierania aplikacji</string>
+    <string name="background_standby">Android odkłada aktualizacje aplikacji, których nikt nie otwiera. Pozwól LuxAdapt działać w tle i możesz o nim zapomnieć. Aplikacja nigdy nie budzi telefonu.</string>
+    <string name="background_hibernation">Jeszcze jeden krok: po kilku miesiącach Android zatrzymuje aplikacje, których nikt nie otwiera. Dotknij przycisku i wyłącz zarządzanie nieużywaną aplikacją (w starszych wersjach: usuwanie uprawnień nieużywanej aplikacji).</string>
+    <string name="background_manual">Ten system nie ma takiego ekranu. Otwórz informacje o aplikacji LuxAdapt w ustawieniach i zezwól na nieograniczone użycie baterii.</string>
+    <string name="background_allow">Zezwól</string>
+    <string name="limit_nits">Najwyższa jasność w pomieszczeniach: %1$d nitów</string>
+    <string name="limit_none">Najwyższa jasność w pomieszczeniach: bez limitu</string>
+    <string name="limit_help">W pomieszczeniach krzywa nigdy nie przekroczy tej wartości, niezależnie od tego, czego się nauczyła; w świetle dziennym limit stopniowo zanika. Suwak działa nadal: przesunięcie ponad limit obowiązuje, dopóki Android nie odrzuci poprawki.</string>
     <string name="diagnostics">Diagnostyka</string>
 </resources>

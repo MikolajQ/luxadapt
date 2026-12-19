@@ -6,7 +6,7 @@
     <string name="status_no_permission">LuxAdapt needs two permissions that Android does not let an app ask for in the usual way.</string>
     <string name="permission_ways">There are two ways to grant them. Either one is enough, and you do it only once.</string>
     <string name="root_title">1. Rooted phone — no computer</string>
-    <string name="root_help">Tap the button. Magisk will ask for consent. KernelSU and APatch do not ask: first enable LuxAdapt in their app (Superuser). Root is used only to grant these two permissions.</string>
+    <string name="root_help">Tap the button. Magisk will ask for consent. KernelSU and APatch do not ask: first enable LuxAdapt in their app (Superuser). Root is used only for these two permissions and to let the app work in the background.</string>
     <string name="usb_title">2. Without root — from a computer</string>
     <string name="root_grant">Grant with root</string>
     <string name="root_waiting">Waiting for root access…</string>
@@ -26,5 +26,13 @@
     <string name="learn_now">Learn now</string>
     <string name="restore_factory">Factory curve</string>
     <string name="how_it_works">Android records every time you move the brightness slider while automatic brightness is on. LuxAdapt reads that record, keeps it on the phone, and fits your own curve: how bright you want the screen at each light level, and how that shifts with the time of day. The curve is handed to Android\'s automatic brightness, which keeps working as usual — so the slider stays where you leave it until the light changes, and a correction you make today shapes tomorrow. Light levels you never corrected keep the factory brightness. Nothing leaves the phone; there is no network permission.</string>
+    <string name="background_title">Work without being opened</string>
+    <string name="background_standby">Android postpones the updates of apps nobody opens. Allow LuxAdapt to run in the background and you can forget about it. It never wakes the phone.</string>
+    <string name="background_hibernation">One more step: after a few months Android stops apps nobody opens. Tap the button and switch off “Manage app if unused” (older versions: “Remove permissions if app is unused”).</string>
+    <string name="background_manual">This system has no such screen. Open the app info of LuxAdapt in system settings and allow unrestricted battery use.</string>
+    <string name="background_allow">Allow</string>
+    <string name="limit_nits">Highest brightness indoors: %1$d nits</string>
+    <string name="limit_none">Highest brightness indoors: no limit</string>
+    <string name="limit_help">The curve never goes above this indoors, whatever it has learned; in daylight the limit fades out. The slider still works: moving it above the limit lasts until Android drops the correction.</string>
     <string name="diagnostics">Diagnostics</string>
 </resources>
