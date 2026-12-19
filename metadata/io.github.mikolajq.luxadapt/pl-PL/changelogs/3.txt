@@ -1,0 +1,1 @@
+Nowość: opcjonalny limit jasności w pomieszczeniach (w słońcu nie działa). Aplikacja działa teraz bez otwierania: wystarczy raz dotknąć „Zezwól” albo nadać uprawnienia przez root.

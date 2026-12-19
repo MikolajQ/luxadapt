@@ -1,0 +1,1 @@
+New: an optional limit for the brightness indoors (sunlight is not limited). The app now works without being opened: tap "Allow" once, or grant with root.
