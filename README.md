@@ -55,24 +55,30 @@ https://mikolajq.github.io/luxadapt/repo?fingerprint=8BF0F107596C985E8F8DA1113B4
 3. Check that the fingerprint is
    `8BF0F107596C985E8F8DA1113B4377B2CE229378CD01D07C14D911A4D64237D4`, add the repository and
    refresh.
-4. Search for **LuxAdapt**, install it, then grant the two permissions below.
+4. Search for **LuxAdapt**, install it, then grant the two permissions — with root on the
+   phone itself, or from a computer (below).
 
 The repository key changed on 19 December 2026. If you added the repository before that, remove it
 and add it again; the app itself is signed with the same key as before.
 
 ## Permissions
 
-`CONFIGURE_DISPLAY_BRIGHTNESS` and `BRIGHTNESS_SLIDER_USAGE` are `signature|privileged|development`:
+`CONFIGURE_DISPLAY_BRIGHTNESS` and `BRIGHTNESS_SLIDER_USAGE` are `signature|privileged|development`.
+There are two ways to grant them after installing the app; either one is enough, once:
 
-* **Any install (F-Droid, APK):** grant once over USB debugging — no root:
+1. **Rooted phone — no computer:** tap **Grant with root** in the app. Magisk asks for
+   consent; KernelSU and APatch do not, so enable LuxAdapt in their manager (Superuser) first.
+   Root is used only for this one grant.
 
-  ```
-  adb shell pm grant io.github.mikolajq.luxadapt android.permission.CONFIGURE_DISPLAY_BRIGHTNESS
-  adb shell pm grant io.github.mikolajq.luxadapt android.permission.BRIGHTNESS_SLIDER_USAGE
-  ```
+2. **Without root — from a computer:** over USB debugging:
 
-* **In a ROM:** build it as a privileged app (below); `aosp/privapp-permissions-luxadapt.xml`
-  grants both.
+   ```
+   adb shell pm grant io.github.mikolajq.luxadapt android.permission.CONFIGURE_DISPLAY_BRIGHTNESS
+   adb shell pm grant io.github.mikolajq.luxadapt android.permission.BRIGHTNESS_SLIDER_USAGE
+   ```
+
+ROM builders need neither: built as a privileged app (below), it gets both from
+`aosp/privapp-permissions-luxadapt.xml`.
 
 The system APIs are called by reflection, so the same source builds against the public SDK with
 Gradle and inside a platform tree with Soong.

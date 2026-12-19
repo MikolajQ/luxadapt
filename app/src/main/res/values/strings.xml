@@ -3,7 +3,14 @@
     <string name="app_name" translatable="false">LuxAdapt</string>
     <string name="enabled">Learn and apply my brightness</string>
     <string name="status_unsupported">This Android version does not offer the brightness configuration API (Android 9 or newer with automatic brightness is required).</string>
-    <string name="status_no_permission">LuxAdapt needs two permissions that Android only grants to system apps or over USB debugging.</string>
+    <string name="status_no_permission">LuxAdapt needs two permissions that Android does not let an app ask for in the usual way.</string>
+    <string name="permission_ways">There are two ways to grant them. Either one is enough, and you do it only once.</string>
+    <string name="root_title">1. Rooted phone — no computer</string>
+    <string name="root_help">Tap the button. Magisk will ask for consent. KernelSU and APatch do not ask: first enable LuxAdapt in their app (Superuser). Root is used only to grant these two permissions.</string>
+    <string name="usb_title">2. Without root — from a computer</string>
+    <string name="root_grant">Grant with root</string>
+    <string name="root_waiting">Waiting for root access…</string>
+    <string name="root_failed">No root access. Magisk: tap again and allow the request. KernelSU and APatch do not ask: enable LuxAdapt in their app (Superuser), then tap again; if that is not enough, force-stop LuxAdapt and open it again.</string>
     <string name="permission_help">Connect the phone to a computer with USB debugging on and run once:</string>
     <string name="copy_command">Copy command</string>
     <string name="status_error">Error: %1$s</string>

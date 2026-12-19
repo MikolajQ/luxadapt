@@ -1,0 +1,1 @@
+Nowość: na telefonie z rootem oba uprawnienia można nadać w aplikacji („Nadaj przez root”), bez komputera. Ekran opisuje teraz obie drogi: przez root albo z komputera.

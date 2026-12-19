@@ -51,6 +51,22 @@ public final class MainActivity extends Activity {
             ClipboardManager cm = getSystemService(ClipboardManager.class);
             if (cm != null) cm.setPrimaryClip(ClipData.newPlainText("adb", cmd.replace("\n", " && ")));
         });
+        Button root = findViewById(R.id.root_grant);
+        TextView rootResult = findViewById(R.id.root_result);
+        root.setOnClickListener(v -> {
+            root.setEnabled(false);
+            rootResult.setVisibility(View.VISIBLE);
+            rootResult.setText(R.string.root_waiting);
+            worker.execute(() -> {
+                boolean granted = RootGrant.run(getApplicationContext());
+                main.post(() -> {
+                    if (isDestroyed()) return;
+                    root.setEnabled(true);
+                    rootResult.setText(granted ? "" : getString(R.string.root_failed));
+                    refresh("root", Engine.Mode.NORMAL);
+                });
+            });
+        });
         enabled.setOnCheckedChangeListener((b, on) -> {
             if (binding) return;
             Engine.prefs(this).edit().putBoolean("enabled", on).apply();

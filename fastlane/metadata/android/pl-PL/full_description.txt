@@ -10,11 +10,15 @@ LuxAdapt to brakujący element, z otwartym kodem:
 
 Bez usługi w tle i bez budzenia telefonu: aktualizuje się, gdy telefon i tak nie śpi. Bez dostępu do sieci — nic nie opuszcza telefonu.
 
-<b>Uprawnienia.</b> Ustawianie krzywej jasności to interfejs systemowy chroniony dwoma uprawnieniami (CONFIGURE_DISPLAY_BRIGHTNESS i BRIGHTNESS_SLIDER_USAGE). Android przyznaje je uprzywilejowanym aplikacjom systemowym albo jednorazowo przez debugowanie USB:
+<b>Uprawnienia.</b> Ustawianie krzywej jasności to interfejs systemowy chroniony dwoma uprawnieniami (CONFIGURE_DISPLAY_BRIGHTNESS i BRIGHTNESS_SLIDER_USAGE). Można je nadać na dwa sposoby, jednorazowo:
+
+1. Telefon z rootem, bez komputera: dotknij w aplikacji „Nadaj przez root” (KernelSU i APatch: najpierw włącz LuxAdapt na ich liście Superużytkownik).
+
+2. Bez roota, z komputera przez debugowanie USB:
 
 <tt>adb shell pm grant io.github.mikolajq.luxadapt android.permission.CONFIGURE_DISPLAY_BRIGHTNESS</tt>
 <tt>adb shell pm grant io.github.mikolajq.luxadapt android.permission.BRIGHTNESS_SLIDER_USAGE</tt>
 
-Root nie jest potrzebny. Autorzy ROM-ów mogą dołączyć aplikację jako uprzywilejowaną (w źródłach są Android.bp i plik privapp-permissions).
+Autorzy ROM-ów mogą dołączyć aplikację jako uprzywilejowaną (w źródłach są Android.bp i plik privapp-permissions).
 
 Wymaga Androida 9 lub nowszego i czujnika światła.

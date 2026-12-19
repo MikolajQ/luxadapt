@@ -10,11 +10,15 @@ LuxAdapt is that missing piece, open source:
 
 No background service and no wake-ups: it updates when the phone is awake anyway. No network permission — nothing leaves the phone.
 
-<b>Permissions.</b> Setting the brightness curve is a system API guarded by two permissions (CONFIGURE_DISPLAY_BRIGHTNESS and BRIGHTNESS_SLIDER_USAGE). Android grants them to privileged system apps, or once over USB debugging:
+<b>Permissions.</b> Setting the brightness curve is a system API guarded by two permissions (CONFIGURE_DISPLAY_BRIGHTNESS and BRIGHTNESS_SLIDER_USAGE). There are two ways to grant them, once:
+
+1. Rooted phone, no computer: tap "Grant with root" in the app (KernelSU and APatch: first enable LuxAdapt in their Superuser list).
+
+2. Without root, from a computer over USB debugging:
 
 <tt>adb shell pm grant io.github.mikolajq.luxadapt android.permission.CONFIGURE_DISPLAY_BRIGHTNESS</tt>
 <tt>adb shell pm grant io.github.mikolajq.luxadapt android.permission.BRIGHTNESS_SLIDER_USAGE</tt>
 
-No root needed. ROM builders can include it as a privileged app (Android.bp and privapp-permissions file in the source).
+ROM builders can include it as a privileged app (Android.bp and privapp-permissions file in the source).
 
 Requires Android 9 or newer and a light sensor.

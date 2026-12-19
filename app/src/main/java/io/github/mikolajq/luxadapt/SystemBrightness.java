@@ -18,7 +18,7 @@ import java.util.List;
  * Android's brightness-configuration API (BrightnessConfiguration, BrightnessChangeEvent). It is a
  * system API: not in the public SDK, guarded by two permissions that are signature|privileged|
  * development. A privileged system app gets them from privapp-permissions; any other install gets
- * them once with {@code adb shell pm grant}. Called by reflection, so the same source builds with
+ * them once with {@code adb shell pm grant}, or {@link RootGrant}. Called by reflection, so the same source builds with
  * Gradle (public SDK) and in a ROM tree.
  */
 final class SystemBrightness {

@@ -1,0 +1,1 @@
+New: on a rooted phone the two permissions can be granted in the app ("Grant with root"), without a computer. The screen now explains both ways: with root, or from a computer.

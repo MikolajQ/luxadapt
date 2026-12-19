@@ -2,7 +2,14 @@
 <resources>
     <string name="enabled">Ucz się i stosuj moją jasność</string>
     <string name="status_unsupported">Ta wersja Androida nie ma interfejsu konfiguracji jasności (potrzebny Android 9 lub nowszy z jasnością automatyczną).</string>
-    <string name="status_no_permission">LuxAdapt potrzebuje dwóch uprawnień, które Android daje tylko aplikacjom systemowym albo przez debugowanie USB.</string>
+    <string name="status_no_permission">LuxAdapt potrzebuje dwóch uprawnień, o które aplikacja nie może poprosić w zwykły sposób.</string>
+    <string name="permission_ways">Można je nadać na dwa sposoby. Wystarczy jeden z nich, i tylko raz.</string>
+    <string name="root_title">1. Telefon z rootem — bez komputera</string>
+    <string name="root_help">Dotknij przycisku. Magisk zapyta o zgodę. KernelSU i APatch nie pytają: najpierw włącz LuxAdapt w ich aplikacji (Superużytkownik). Root zostanie użyty tylko do nadania tych dwóch uprawnień.</string>
+    <string name="usb_title">2. Bez roota — z komputera</string>
+    <string name="root_grant">Nadaj przez root</string>
+    <string name="root_waiting">Czekam na dostęp do roota…</string>
+    <string name="root_failed">Brak dostępu do roota. Magisk: dotknij ponownie i zezwól na żądanie. KernelSU i APatch nie pytają: włącz LuxAdapt w ich aplikacji (Superużytkownik) i dotknij ponownie; jeśli to nie wystarczy, wymuś zatrzymanie LuxAdapt i otwórz go jeszcze raz.</string>
     <string name="permission_help">Podłącz telefon do komputera z włączonym debugowaniem USB i uruchom raz:</string>
     <string name="copy_command">Kopiuj polecenie</string>
     <string name="status_error">Błąd: %1$s</string>
