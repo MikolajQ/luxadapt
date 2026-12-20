@@ -1,0 +1,3 @@
+New: four presets to start from, from very dark to slightly dimmed; your corrections then refine them.
+Fixed: "Grant with root" did nothing on KernelSU and APatch if LuxAdapt was enabled there while already open. Failed attempts now say what to do.
+The app now says so when the phone's system does not support custom brightness curves.

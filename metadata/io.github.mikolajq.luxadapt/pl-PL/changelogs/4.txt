@@ -1,0 +1,3 @@
+Nowość: cztery presety na start, od bardzo ciemnego do lekko przyciemnionego; Twoje poprawki potem je dopasowują.
+Naprawione: „Nadaj przez root” nie działało w KernelSU i APatch, gdy LuxAdapt włączono tam już po jego otwarciu. Nieudana próba mówi teraz, co zrobić.
+Aplikacja informuje, gdy system telefonu nie obsługuje własnych krzywych jasności.
