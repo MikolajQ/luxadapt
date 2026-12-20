@@ -9,12 +9,15 @@
     <string name="usb_title">2. Bez roota — z komputera</string>
     <string name="root_grant">Nadaj przez root</string>
     <string name="root_waiting">Czekam na dostęp do roota…</string>
-    <string name="root_failed">Brak dostępu do roota. Magisk: dotknij ponownie i zezwól na żądanie. KernelSU i APatch nie pytają: włącz LuxAdapt w ich aplikacji (Superużytkownik) i dotknij ponownie; jeśli to nie wystarczy, wymuś zatrzymanie LuxAdapt i otwórz go jeszcze raz.</string>
+    <string name="root_no_su">%1$s — Android nie udostępnia tej aplikacji roota. KernelSU i APatch: włącz LuxAdapt w ich aplikacji (Superużytkownik), wróć i dotknij ponownie. Magisk: sprawdź, czy jest zainstalowany i działa.</string>
+    <string name="root_refused">%1$s — root nie został przyznany (%2$s). Dotknij ponownie i zezwól na żądanie; jeśli się nie pojawia, włącz LuxAdapt w swojej aplikacji do roota (Superużytkownik).</string>
     <string name="permission_help">Podłącz telefon do komputera z włączonym debugowaniem USB i uruchom raz:</string>
     <string name="copy_command">Kopiuj polecenie</string>
+    <string name="status_no_nits">System tego telefonu nie podaje Androidowi jasności ekranu w nitach. Bez tego Android nie przyjmuje własnej krzywej, więc LuxAdapt nie może tu działać, dopóki ROM tego nie uzupełni (config_screenBrightnessNits albo plik konfiguracji ekranu).</string>
     <string name="status_error">Błąd: %1$s</string>
     <string name="status_disabled">Wyłączone — działa fabryczna krzywa jasności.</string>
     <string name="status_collecting">Nauka: przesuwaj suwak jasności, gdy ekran jest za jasny albo za ciemny. Krzywa zmieni się po %1$d poprawkach.</string>
+    <string name="status_preset">Działa preset: %1$s. Przy typowym świetle w pomieszczeniu (50 lx): fabrycznie %2$.0f nitów, teraz %3$.1f nita. Przesuń suwak, gdy Ci nie odpowiada; po %4$d poprawkach krzywa zacznie się do Ciebie dopasowywać.</string>
     <string name="status_active">Aktywne. Przy typowym świetle w pomieszczeniu (50 lx): fabrycznie %1$.0f nitów, Twoja krzywa teraz %2$.1f nita.</string>
     <string name="legend">Przerywana: krzywa fabryczna. Ciągła: Twoja krzywa na tę godzinę. Kropki: Twoje poprawki (bledsze = starsze; czerwony okrąg = pominięta jako omyłka). Słupki: o ile ciemniej (w dół) albo jaśniej (w górę) wolisz o danej porze dnia.</string>
     <string name="chart_hours">pora dnia</string>
@@ -24,12 +27,24 @@
     <string name="stats_auto_off">Jasność automatyczna jest wyłączona w ustawieniach — krzywa działa tylko przy włączonej.</string>
     <string name="learn_now">Ucz teraz</string>
     <string name="restore_factory">Krzywa fabryczna</string>
-    <string name="how_it_works">Android zapisuje każde przesunięcie suwaka jasności przy włączonej jasności automatycznej. LuxAdapt czyta ten zapis, przechowuje go na telefonie i dopasowuje Twoją krzywą: jak jasny ma być ekran przy danym świetle i jak to się zmienia z porą dnia. Krzywa trafia do automatycznej jasności Androida, która działa dalej jak zwykle — suwak zostaje tam, gdzie go ustawisz, aż zmieni się światło, a dzisiejsza poprawka kształtuje jutro. Przy świetle, którego nigdy nie poprawiano, zostaje jasność fabryczna. Nic nie opuszcza telefonu; aplikacja nie ma dostępu do sieci.</string>
+    <string name="how_it_works">Android zapisuje każde przesunięcie suwaka jasności przy włączonej jasności automatycznej. LuxAdapt czyta ten zapis, przechowuje go na telefonie i dopasowuje Twoją krzywą: jak jasny ma być ekran przy danym świetle i jak to się zmienia z porą dnia. Krzywa trafia do automatycznej jasności Androida, która działa dalej jak zwykle — suwak zostaje tam, gdzie go ustawisz, aż zmieni się światło, a dzisiejsza poprawka kształtuje jutro. Przy świetle, którego nigdy nie poprawiano, zostaje jasność krzywej fabrycznej albo wybranego presetu. Nic nie opuszcza telefonu; aplikacja nie ma dostępu do sieci.</string>
     <string name="background_title">Działanie bez otwierania aplikacji</string>
     <string name="background_standby">Android odkłada aktualizacje aplikacji, których nikt nie otwiera. Pozwól LuxAdapt działać w tle i możesz o nim zapomnieć. Aplikacja nigdy nie budzi telefonu.</string>
     <string name="background_hibernation">Jeszcze jeden krok: po kilku miesiącach Android zatrzymuje aplikacje, których nikt nie otwiera. Dotknij przycisku i wyłącz zarządzanie nieużywaną aplikacją (w starszych wersjach: usuwanie uprawnień nieużywanej aplikacji).</string>
     <string name="background_manual">Ten system nie ma takiego ekranu. Otwórz informacje o aplikacji LuxAdapt w ustawieniach i zezwól na nieograniczone użycie baterii.</string>
     <string name="background_allow">Zezwól</string>
+    <string name="preset_label">Punkt startowy: %1$s</string>
+    <string name="preset_title">Punkt startowy</string>
+    <string name="preset_change">Wybierz preset</string>
+    <string name="preset_help">Jak ciemny jest ekran w pomieszczeniach, zanim dopasują go Twoje poprawki. W słońcu zostaje jasność fabryczna. Nowy preset zaczyna naukę od nowa; wcześniejsze poprawki zostają, a „Krzywa fabryczna” je przywraca.</string>
+    <string-array name="presets">
+        <item>Krzywa fabryczna</item>
+        <item>Bardzo ciemny</item>
+        <item>Ciemny</item>
+        <item>Średni</item>
+        <item>Lekko przyciemniony</item>
+    </string-array>
+    <string name="stats_preset">Liczą się poprawki od wyboru presetu: %1$s.</string>
     <string name="limit_nits">Najwyższa jasność w pomieszczeniach: %1$d nitów</string>
     <string name="limit_none">Najwyższa jasność w pomieszczeniach: bez limitu</string>
     <string name="limit_help">W pomieszczeniach krzywa nigdy nie przekroczy tej wartości, niezależnie od tego, czego się nauczyła; w świetle dziennym limit stopniowo zanika. Suwak działa nadal: przesunięcie ponad limit obowiązuje, dopóki Android nie odrzuci poprawki.</string>

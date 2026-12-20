@@ -90,7 +90,7 @@ public final class CurveView extends View {
             c.drawLine(x, top, x, plotBottom, axis);
             c.drawText(LUX_LABELS[i], x - 6 * dp, plotBottom + 13 * dp, text);
         }
-        c.drawText("lx", right - 12 * dp, plotBottom + 13 * dp, text);
+        c.drawText("lx", right - 12 * dp, plotBottom + 24 * dp, text);
         for (int i = 0; i <= 3; i++) {
             float y = (float) (plotBottom - (plotBottom - top) * (i - Y_MIN) / (Y_MAX - Y_MIN));
             c.drawLine(left, y, right, y, axis);

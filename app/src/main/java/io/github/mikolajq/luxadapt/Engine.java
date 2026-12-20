@@ -40,8 +40,13 @@ final class Engine {
     static final class Status {
         boolean api;
         boolean permitted;
+        /** Android knows no nits on this phone, so it takes no custom curve and records no corrections. */
+        boolean noNits;
         boolean enabled;
         int limitNits;
+        /** Null = learning starts from the factory curve. */
+        Preset preset;
+        long presetSinceMs;
         String error;
         Learner.Curve factory;
         Learner.Curve shown;
@@ -69,11 +74,39 @@ final class Engine {
         return prefs(ctx).getInt("limit_nits", 0);
     }
 
-    /** What to set for the hour: learned (or still factory) curve within the limit; null = factory as is. */
-    private static Learner.Curve target(Learner.Model m, boolean learned, int hour, int limitNits) {
-        Learner.Curve base = learned ? m.curveForHour(hour) : m.factory;
+    /** The preset chosen as the starting point, or null. */
+    static Preset preset(Context ctx) {
+        return Preset.byId(prefs(ctx).getString("preset", null));
+    }
+
+    /**
+     * Starts over from a preset: only corrections made from now on shape its curve. Null goes back to
+     * the factory curve and all corrections ever made. A preset brings its own indoor limit; the
+     * user's limit from before comes back with null.
+     */
+    static void choosePreset(Context ctx, Preset preset) {
+        SharedPreferences p = prefs(ctx);
+        SharedPreferences.Editor e = p.edit();
+        boolean had = preset(ctx) != null;
+        if (preset != null) {
+            if (!had) e.putInt("limit_own", limitNits(ctx));
+            e.putString("preset", preset.id);
+            e.putLong("preset_since", System.currentTimeMillis());
+            e.putInt("limit_nits", preset.limitNits);
+        } else if (had) {
+            e.remove("preset").remove("preset_since").remove("limit_own");
+            e.putInt("limit_nits", p.getInt("limit_own", 0));
+        }
+        e.apply();
+        DiagLog.write(ctx, "starting point: " + (preset != null ? preset.id : "factory curve"));
+    }
+
+    /** What to set for the hour: learned (or still starting) curve within the limit; null = factory as is. */
+    private static Learner.Curve target(Learner.Model m, Learner.Curve factory, boolean learned, int hour,
+            int limitNits) {
+        Learner.Curve base = learned ? m.curveForHour(hour) : m.start;
         Learner.Curve limited = Learner.limitIndoors(base, limitNits);
-        return limited == m.factory ? null : limited;
+        return limited == factory ? null : limited;
     }
 
     static synchronized Status run(Context ctx, String reason, Mode mode) {
@@ -83,6 +116,8 @@ final class Engine {
         s.permitted = SystemBrightness.hasPermissions(ctx);
         s.enabled = enabled(ctx);
         s.limitNits = limitNits(ctx);
+        s.preset = preset(ctx);
+        s.presetSinceMs = s.preset != null ? prefs(ctx).getLong("preset_since", 0) : 0;
         ZonedDateTime local = Instant.ofEpochMilli(now).atZone(ZoneId.systemDefault());
         s.hour = local.getHour();
         if (!s.api || !s.permitted) {
@@ -91,6 +126,14 @@ final class Engine {
         }
         try {
             s.factory = factory(ctx);
+            if (s.factory == null) {
+                s.noNits = true;
+                if (mode != Mode.PREVIEW) {
+                    DiagLog.write(ctx, reason + ": no factory brightness curve in nits on this phone");
+                    cancel(ctx); // only a system update can change it, and the boot after it runs us again
+                }
+                return s;
+            }
             List<SystemBrightness.Event> fresh = SystemBrightness.corrections(ctx);
             int added = History.merge(ctx, fresh, now);
             List<SystemBrightness.Event> history = History.all(ctx);
@@ -98,11 +141,13 @@ final class Engine {
             long lastCorrection = 0;
             List<Learner.Correction> corrections = new ArrayList<>();
             for (SystemBrightness.Event e : history) {
+                lastCorrection = Math.max(lastCorrection, e.timeMs);
+                if (e.timeMs < s.presetSinceMs) continue;
                 ZonedDateTime t = Instant.ofEpochMilli(e.timeMs).atZone(ZoneId.systemDefault());
                 corrections.add(new Learner.Correction(e.timeMs, t.getHour() * 60 + t.getMinute(), e.lux, e.nits));
-                lastCorrection = Math.max(lastCorrection, e.timeMs);
             }
-            Learner.Model m = Learner.fit(s.factory, corrections, now, new Learner.Params());
+            Learner.Curve start = s.preset != null ? s.preset.curve(s.factory) : s.factory;
+            Learner.Model m = Learner.fit(start, corrections, now, new Learner.Params());
             s.model = m;
             errors(s);
             // getDescription() is a hidden API, so "ours" = what is set equals what we set last
@@ -110,7 +155,7 @@ final class Engine {
             Learner.Curve lastApplied = decode(prefs(ctx).getString("applied", null));
             s.ours = current != null && Learner.distance(current, lastApplied) < 1e-3;
             boolean learned = m.used.size() >= MIN_CORRECTIONS;
-            Learner.Curve target = target(m, learned, s.hour, s.limitNits);
+            Learner.Curve target = target(m, s.factory, learned, s.hour, s.limitNits);
             s.shown = target != null ? target : s.factory;
             if (mode == Mode.PREVIEW) return s;
 
@@ -152,10 +197,11 @@ final class Engine {
                 prefs(ctx).edit().putString("applied", encode(current)).apply();
                 s.ours = true;
             }
-            s.nextRunMs = nextRun(m, learned, s.limitNits, target, local, now);
+            s.nextRunMs = nextRun(m, s.factory, learned, s.limitNits, target, local, now);
             schedule(ctx, s.nextRunMs);
-            DiagLog.write(ctx, String.format(Locale.ROOT, "%s: +%d corrections (%d used, %d outliers)%s; %s; next %tR",
+            DiagLog.write(ctx, String.format(Locale.ROOT, "%s: +%d corrections (%d used, %d outliers)%s%s; %s; next %tR",
                     reason, added, m.used.size(), m.outliers(),
+                    s.preset != null ? "; preset " + s.preset.id : "",
                     s.limitNits > 0 ? "; indoor limit " + s.limitNits + " nits" : "",
                     change ? (target == null ? "factory curve" : "applied " + describe(target, s.factory))
                             : "unchanged", s.nextRunMs));
@@ -168,14 +214,14 @@ final class Engine {
         return s;
     }
 
-    private static long nextRun(Learner.Model m, boolean learned, int limitNits, Learner.Curve target,
-            ZonedDateTime local, long now) {
+    private static long nextRun(Learner.Model m, Learner.Curve factory, boolean learned, int limitNits,
+            Learner.Curve target, ZonedDateTime local, long now) {
         long next = now + MAX_INTERVAL_MS;
         if (!learned) return next;
         ZonedDateTime hourStart = local.withMinute(0).withSecond(0).withNano(0);
         for (int d = 1; d <= 24; d++) {
             ZonedDateTime t = hourStart.plusHours(d);
-            if (Learner.distance(target(m, true, t.getHour(), limitNits), target) > SAME) {
+            if (Learner.distance(target(m, factory, true, t.getHour(), limitNits), target) > SAME) {
                 return Math.min(next, t.toInstant().toEpochMilli() + 5_000);
             }
         }
@@ -205,6 +251,7 @@ final class Engine {
         }
     }
 
+    /** Null on phones whose display configuration has no brightness in nits. */
     private static Learner.Curve factory(Context ctx) throws ReflectiveOperationException {
         SharedPreferences p = prefs(ctx);
         Learner.Curve c = SystemBrightness.factoryCurve(ctx);
@@ -212,9 +259,7 @@ final class Engine {
             p.edit().putString("factory", encode(c)).apply();
             return c;
         }
-        Learner.Curve cached = decode(p.getString("factory", null));
-        if (cached == null) throw new IllegalStateException("no factory brightness curve on this device");
-        return cached;
+        return decode(p.getString("factory", null));
     }
 
     static String encode(Learner.Curve c) {

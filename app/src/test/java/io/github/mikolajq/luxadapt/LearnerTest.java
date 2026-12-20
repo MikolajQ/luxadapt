@@ -22,7 +22,7 @@ public class LearnerTest {
     private static final long NOW = 1_800_000_000_000L;
 
     /** The factory curve of a OnePlus 9 Pro (46 points, 0 … 255 108 lx). */
-    private static Learner.Curve factory() throws Exception {
+    static Learner.Curve factory() throws Exception {
         List<float[]> rows = new ArrayList<>();
         try (BufferedReader r = new BufferedReader(new InputStreamReader(
                 LearnerTest.class.getResourceAsStream("/op9pro-default-curve.csv"), StandardCharsets.UTF_8))) {
@@ -54,7 +54,7 @@ public class LearnerTest {
         return out;
     }
 
-    private static void assertMonotonic(Learner.Curve c) {
+    static void assertMonotonic(Learner.Curve c) {
         assertEquals(0f, c.lux[0], 0f);
         for (int k = 1; k < c.lux.length; k++) {
             assertTrue("lux strictly increasing", c.lux[k] > c.lux[k - 1]);

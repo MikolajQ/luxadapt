@@ -5,6 +5,7 @@ LuxAdapt is that missing piece, open source:
 * reads the corrections Android already records every time you move the brightness slider with automatic brightness on, and keeps them on the phone;
 * fits your own curve — how bright you want the screen at each light level — and how that shifts with the time of day (many people want a dimmer screen in the evening at the same light);
 * hands the curve to Android's own automatic brightness, which keeps working as usual; light levels you never corrected keep the factory brightness, so sunlight stays readable;
+* starts from the factory curve or from one of four dimmer presets, so the screen can suit you before it has learned anything;
 * ignores slips of the slider; recent corrections count more, so it follows you when your preferences change;
 * shows the factory and learned curves, your corrections, and how far each curve misses them.
 
@@ -21,4 +22,4 @@ No background service and no wake-ups: it updates when the phone is awake anyway
 
 ROM builders can include it as a privileged app (Android.bp and privapp-permissions file in the source).
 
-Requires Android 9 or newer and a light sensor.
+Requires Android 9 or newer, a light sensor, and a system that knows the screen brightness in nits (most do; the app tells you if yours does not).

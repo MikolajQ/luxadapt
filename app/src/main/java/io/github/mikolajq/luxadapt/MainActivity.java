@@ -5,6 +5,7 @@
 package io.github.mikolajq.luxadapt;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.ClipData;
 import android.content.ActivityNotFoundException;
 import android.content.ClipboardManager;
@@ -25,14 +26,14 @@ import java.util.concurrent.Executors;
 public final class MainActivity extends Activity {
 
     /** Steps of the indoor limit, nits; the last one is "no limit". */
-    private static final int[] LIMITS = {20, 30, 40, 50, 60, 80, 100, 120, 150, 200, 250, 300, 400, 0};
+    private static final int[] LIMITS = {20, 30, 40, 50, 60, 70, 80, 90, 100, 120, 130, 150, 200, 250, 300, 400, 0};
 
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private final Handler main = new Handler(Looper.getMainLooper());
     private TextView status, stats, log, command;
-    private TextView backgroundHelp, limitLabel;
+    private TextView backgroundHelp, limitLabel, presetLabel;
     private SeekBar limit;
-    private View permissionBox, backgroundBox;
+    private View permissionBox, backgroundBox, learn, factory, preset;
     private final Runnable limitChanged = () -> refresh("limit", Engine.Mode.FORCE);
     private Switch enabled;
     private CurveView chart;
@@ -69,14 +70,20 @@ public final class MainActivity extends Activity {
         TextView rootResult = findViewById(R.id.root_result);
         root.setOnClickListener(v -> {
             root.setEnabled(false);
-            rootResult.setVisibility(View.VISIBLE);
-            rootResult.setText(R.string.root_waiting);
+            root.setText(R.string.root_waiting);
             worker.execute(() -> {
-                boolean granted = RootGrant.run(getApplicationContext());
+                String failure = RootGrant.run(getApplicationContext());
                 main.post(() -> {
                     if (isDestroyed()) return;
                     root.setEnabled(true);
-                    rootResult.setText(granted ? "" : getString(R.string.root_failed));
+                    root.setText(R.string.root_grant);
+                    rootResult.setVisibility(failure != null ? View.VISIBLE : View.GONE);
+                    if (failure != null) {
+                        // the time tells one failed attempt from the next
+                        String time = String.format(Locale.getDefault(), "%tT", System.currentTimeMillis());
+                        rootResult.setText(RootGrant.NO_SU.equals(failure)
+                                ? getString(R.string.root_no_su, time) : getString(R.string.root_refused, time, failure));
+                    }
                     refresh("root", Engine.Mode.NORMAL);
                 });
             });
@@ -94,6 +101,9 @@ public final class MainActivity extends Activity {
                 backgroundHelp.setText(R.string.background_manual);
             }
         });
+        presetLabel = findViewById(R.id.preset_label);
+        preset = findViewById(R.id.preset);
+        preset.setOnClickListener(v -> choosePreset());
         limit.setMax(LIMITS.length - 1);
         limit.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
@@ -111,8 +121,10 @@ public final class MainActivity extends Activity {
             @Override public void onStopTrackingTouch(SeekBar bar) {}
         });
         showLimit(Engine.limitNits(this));
-        findViewById(R.id.learn).setOnClickListener(v -> refresh("learn now", Engine.Mode.FORCE));
-        findViewById(R.id.factory).setOnClickListener(v -> {
+        learn = findViewById(R.id.learn);
+        learn.setOnClickListener(v -> refresh("learn now", Engine.Mode.FORCE));
+        factory = findViewById(R.id.factory);
+        factory.setOnClickListener(v -> {
             Engine.prefs(this).edit().putBoolean("enabled", false).apply();
             refresh("factory", Engine.Mode.FORCE);
         });
@@ -139,6 +151,27 @@ public final class MainActivity extends Activity {
         });
     }
 
+    private void choosePreset() {
+        Preset current = Engine.preset(this);
+        int now = current == null ? 0 : current.ordinal() + 1;
+        int[] chosen = {now};
+        new AlertDialog.Builder(this)
+                .setTitle(R.string.preset_title)
+                .setSingleChoiceItems(R.array.presets, now, (d, which) -> chosen[0] = which)
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(android.R.string.ok, (d, which) -> {
+                    if (chosen[0] == now) return;
+                    Engine.choosePreset(this, chosen[0] == 0 ? null : Preset.values()[chosen[0] - 1]);
+                    showLimit(Engine.limitNits(this));
+                    refresh("preset", Engine.Mode.FORCE);
+                })
+                .show();
+    }
+
+    private String presetName(Preset p) {
+        return getResources().getStringArray(R.array.presets)[p == null ? 0 : p.ordinal() + 1];
+    }
+
     private void showLimit(int nits) {
         int step = LIMITS.length - 1;
         for (int i = 0; i < LIMITS.length; i++) if (LIMITS[i] == nits) step = i;
@@ -158,22 +191,31 @@ public final class MainActivity extends Activity {
         binding = true;
         enabled.setChecked(s.enabled);
         binding = false;
-        enabled.setEnabled(s.api && s.permitted);
+        boolean works = s.api && s.permitted && !s.noNits;
+        enabled.setEnabled(works);
+        learn.setEnabled(works);
+        factory.setEnabled(works);
         permissionBox.setVisibility(s.api && !s.permitted ? View.VISIBLE : View.GONE);
         log.setText(tail);
-        limit.setEnabled(s.api && s.permitted && s.enabled);
-        showBackground(s.api && s.permitted);
+        limit.setEnabled(works && s.enabled);
+        preset.setEnabled(works && s.enabled);
+        presetLabel.setText(getString(R.string.preset_label, presetName(s.preset)));
+        showBackground(works);
 
         if (!s.api) {
             status.setText(R.string.status_unsupported);
         } else if (!s.permitted) {
             status.setText(R.string.status_no_permission);
+        } else if (s.noNits) {
+            status.setText(R.string.status_no_nits);
         } else if (s.error != null) {
             status.setText(getString(R.string.status_error, s.error));
         } else if (!s.enabled) {
             status.setText(R.string.status_disabled);
         } else if (s.model == null || s.model.used.size() < Engine.MIN_CORRECTIONS) {
-            status.setText(getString(R.string.status_collecting, Engine.MIN_CORRECTIONS));
+            status.setText(s.preset == null ? getString(R.string.status_collecting, Engine.MIN_CORRECTIONS)
+                    : getString(R.string.status_preset, presetName(s.preset), s.factory.nitsAt(50),
+                            s.shown.nitsAt(50), Engine.MIN_CORRECTIONS));
         } else {
             status.setText(getString(R.string.status_active, s.factory.nitsAt(50), s.shown.nitsAt(50)));
         }
@@ -182,6 +224,11 @@ public final class MainActivity extends Activity {
         StringBuilder b = new StringBuilder();
         if (s.model != null) {
             b.append(getString(R.string.stats_corrections, s.stored, s.model.used.size(), s.model.outliers()));
+            if (s.preset != null) {
+                b.append('\n').append(getString(R.string.stats_preset, android.text.format.DateUtils.formatDateTime(
+                        this, s.presetSinceMs, android.text.format.DateUtils.FORMAT_SHOW_DATE
+                                | android.text.format.DateUtils.FORMAT_SHOW_TIME)));
+            }
             if (!Double.isNaN(s.errorFactory)) {
                 b.append('\n').append(getString(R.string.stats_error,
                         fmt(s.errorFactory), fmt(s.errorLearned)));
@@ -191,7 +238,7 @@ public final class MainActivity extends Activity {
             b.append('\n').append(getString(R.string.stats_next,
                     android.text.format.DateFormat.getTimeFormat(this).format(s.nextRunMs)));
         }
-        if (s.permitted && s.api && !autoBrightnessOn()) {
+        if (works && !autoBrightnessOn()) {
             b.append('\n').append(getString(R.string.stats_auto_off));
         }
         stats.setText(b);

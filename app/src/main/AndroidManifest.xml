@@ -31,6 +31,12 @@
             </intent-filter>
         </activity>
 
+        <!-- the su call of "Grant with root", in a new process each time (see RootService.java) -->
+        <service
+            android:name=".RootService"
+            android:exported="false"
+            android:process=":root" />
+
         <receiver
             android:name=".AlarmReceiver"
             android:exported="false">

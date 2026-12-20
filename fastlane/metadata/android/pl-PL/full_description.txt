@@ -5,6 +5,7 @@ LuxAdapt to brakujący element, z otwartym kodem:
 * czyta poprawki, które Android i tak zapisuje przy każdym przesunięciu suwaka przy włączonej jasności automatycznej, i przechowuje je na telefonie;
 * dopasowuje Twoją krzywą — jak jasny ma być ekran przy danym świetle — oraz to, jak zmienia się ona z porą dnia (wiele osób woli wieczorem ciemniejszy ekran przy tym samym świetle);
 * przekazuje krzywą do automatycznej jasności Androida, która działa dalej jak zwykle; przy świetle, którego nigdy nie poprawiano, zostaje jasność fabryczna, więc w słońcu ekran pozostaje czytelny;
+* zaczyna od krzywej fabrycznej albo od jednego z czterech ciemniejszych presetów, więc ekran może pasować, zanim aplikacja się czegoś nauczy;
 * pomija omyłkowe ruchy suwaka; nowsze poprawki ważą więcej, więc nadąża za zmianą upodobań;
 * pokazuje krzywą fabryczną i nauczoną, Twoje poprawki oraz to, o ile każda z krzywych od nich odbiega.
 
@@ -21,4 +22,4 @@ Bez usługi w tle i bez budzenia telefonu: aktualizuje się, gdy telefon i tak n
 
 Autorzy ROM-ów mogą dołączyć aplikację jako uprzywilejowaną (w źródłach są Android.bp i plik privapp-permissions).
 
-Wymaga Androida 9 lub nowszego i czujnika światła.
+Wymaga Androida 9 lub nowszego, czujnika światła i systemu, który zna jasność ekranu w nitach (większość zna; jeśli Twój nie, aplikacja o tym powie).

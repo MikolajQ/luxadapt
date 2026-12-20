@@ -19,7 +19,8 @@ import java.util.List;
  *
  * a(lux) is a smooth function of log10(lux + 1), b(hour) a smooth periodic function of the time of
  * day. Both are kernel-weighted averages fitted by backfitting, shrunk towards 0 (the factory curve)
- * where there is little data: light levels the user never corrected keep the factory brightness.
+ * where there is little data: light levels the user never corrected keep the factory brightness (or
+ * that of the {@link Preset} the user starts from, which then takes the factory curve's place).
  * Recent corrections count more (half-life), outliers (a slip of the slider) are dropped by a
  * Tukey biweight. The result is made monotonic (pool adjacent violators) as Android requires.
  */
@@ -88,8 +89,9 @@ public final class Learner {
 
     /** The fitted model. */
     public static final class Model {
-        public final Curve factory;
-        /** a(lux) at the factory curve's lux points, ln units. */
+        /** What the offsets are relative to: the factory curve, or a {@link Preset}. */
+        public final Curve start;
+        /** a(lux) at the starting curve's lux points, ln units. */
         public final double[] lightOffset;
         /** b(hour) for hours 0..23 (evaluated at h:30), ln units. */
         public final double[] hourOffset;
@@ -105,16 +107,16 @@ public final class Learner {
         final Params params;
         private final double[] grid;
 
-        Model(Curve factory, double[] lightOffset, double[] hourOffset, double[] support,
+        Model(Curve start, double[] lightOffset, double[] hourOffset, double[] support,
                 List<Correction> used, double[] weight, Params params) {
-            this.factory = factory;
+            this.start = start;
             this.lightOffset = lightOffset;
             this.hourOffset = hourOffset;
             this.support = support;
             this.used = used;
             this.weight = weight;
             this.params = params;
-            this.grid = gridU(factory);
+            this.grid = gridU(start);
         }
 
         public int outliers() {
@@ -125,24 +127,24 @@ public final class Learner {
 
         /** The curve to use during the given hour (0..23). */
         public Curve curveForHour(int hour) {
-            int n = factory.lux.length;
+            int n = start.lux.length;
             double[] ln = new double[n];
-            double max = Math.log(factory.nits[n - 1]);
+            double max = Math.log(start.nits[n - 1]);
             for (int k = 0; k < n; k++) {
-                double v = Math.log(Math.max(factory.nits[k], 1e-3)) + lightOffset[k] + hourOffset[hour] * support[k];
+                double v = Math.log(Math.max(start.nits[k], 1e-3)) + lightOffset[k] + hourOffset[hour] * support[k];
                 ln[k] = Math.min(Math.max(v, Math.log(params.minNits)), max);
             }
             poolAdjacentViolators(ln);
             float[] nits = new float[n];
             for (int k = 0; k < n; k++) nits[k] = (float) Math.exp(ln[k]);
             for (int k = 1; k < n; k++) if (nits[k] < nits[k - 1]) nits[k] = nits[k - 1]; // float rounding
-            return new Curve(factory.lux.clone(), nits);
+            return new Curve(start.lux.clone(), nits);
         }
 
         /** Model prediction in nits (before monotonic smoothing), for diagnostics. */
         public double predict(double lux, int minuteOfDay) {
             double u = u(lux);
-            return factory.nitsAt(lux) * Math.exp(lightAt(u) + hourAt(minuteOfDay) * interpolate(grid, support, u));
+            return start.nitsAt(lux) * Math.exp(lightAt(u) + hourAt(minuteOfDay) * interpolate(grid, support, u));
         }
 
         double lightAt(double u) {
@@ -186,10 +188,10 @@ public final class Learner {
         return out;
     }
 
-    public static Model fit(Curve factory, List<Correction> corrections, long nowMs, Params p) {
+    public static Model fit(Curve start, List<Correction> corrections, long nowMs, Params p) {
         List<Correction> used = clean(corrections, nowMs, p);
         int n = used.size();
-        double[] grid = gridU(factory);
+        double[] grid = gridU(start);
         double[] a = new double[grid.length];
         double[] b = new double[24];
         double[] support = new double[grid.length];
@@ -200,7 +202,7 @@ public final class Learner {
         for (int i = 0; i < n; i++) {
             Correction c = used.get(i);
             ui[i] = u(c.lux);
-            r[i] = Math.log(c.nits) - Math.log(Math.max(factory.nitsAt(c.lux), 1e-3));
+            r[i] = Math.log(c.nits) - Math.log(Math.max(start.nitsAt(c.lux), 1e-3));
             double ageDays = Math.max(0, (nowMs - c.timeMs) / 86_400_000.0);
             recency[i] = Math.pow(0.5, ageDays / p.halfLifeDays);
             w[i] = recency[i];
@@ -221,7 +223,7 @@ public final class Learner {
                 kh[h][i] = Math.exp(-0.5 * d * d);
             }
         }
-        Model m = new Model(factory, a, b, support, used, w, p);
+        Model m = new Model(start, a, b, support, used, w, p);
         for (int round = 0; round < 4; round++) {
             for (int iter = 0; iter < 10; iter++) {
                 for (int k = 0; k < grid.length; k++) {

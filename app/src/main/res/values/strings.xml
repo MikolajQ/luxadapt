@@ -10,12 +10,15 @@
     <string name="usb_title">2. Without root — from a computer</string>
     <string name="root_grant">Grant with root</string>
     <string name="root_waiting">Waiting for root access…</string>
-    <string name="root_failed">No root access. Magisk: tap again and allow the request. KernelSU and APatch do not ask: enable LuxAdapt in their app (Superuser), then tap again; if that is not enough, force-stop LuxAdapt and open it again.</string>
+    <string name="root_no_su">%1$s — Android shows this app no root. KernelSU and APatch: enable LuxAdapt in their app (Superuser), come back and tap again. Magisk: check that it is installed and working.</string>
+    <string name="root_refused">%1$s — root was not granted (%2$s). Tap again and allow the request; if none appears, enable LuxAdapt in your root app (Superuser).</string>
     <string name="permission_help">Connect the phone to a computer with USB debugging on and run once:</string>
     <string name="copy_command">Copy command</string>
+    <string name="status_no_nits">This phone\'s system does not tell Android the screen brightness in nits. Without that Android accepts no custom curve, so LuxAdapt cannot work here until the ROM adds it (config_screenBrightnessNits or a display configuration file).</string>
     <string name="status_error">Error: %1$s</string>
     <string name="status_disabled">Off — the factory brightness curve is in use.</string>
     <string name="status_collecting">Learning: adjust the brightness slider when the screen is too bright or too dark. The curve changes after %1$d corrections.</string>
+    <string name="status_preset">Preset in use: %1$s. At typical indoor light (50 lx): factory %2$.0f nits, now %3$.1f nits. Adjust the slider when it does not suit you; after %4$d corrections the curve starts to follow you.</string>
     <string name="status_active">Active. At typical indoor light (50 lx): factory %1$.0f nits, yours now %2$.1f nits.</string>
     <string name="legend">Dashed: factory curve. Solid: your curve for this hour. Dots: your corrections (fainter = older; red ring = ignored as a slip). Bars: how much dimmer (down) or brighter (up) you like each hour of the day.</string>
     <string name="chart_hours">time of day</string>
@@ -25,12 +28,24 @@
     <string name="stats_auto_off">Automatic brightness is off in system settings — the curve is only used when it is on.</string>
     <string name="learn_now">Learn now</string>
     <string name="restore_factory">Factory curve</string>
-    <string name="how_it_works">Android records every time you move the brightness slider while automatic brightness is on. LuxAdapt reads that record, keeps it on the phone, and fits your own curve: how bright you want the screen at each light level, and how that shifts with the time of day. The curve is handed to Android\'s automatic brightness, which keeps working as usual — so the slider stays where you leave it until the light changes, and a correction you make today shapes tomorrow. Light levels you never corrected keep the factory brightness. Nothing leaves the phone; there is no network permission.</string>
+    <string name="how_it_works">Android records every time you move the brightness slider while automatic brightness is on. LuxAdapt reads that record, keeps it on the phone, and fits your own curve: how bright you want the screen at each light level, and how that shifts with the time of day. The curve is handed to Android\'s automatic brightness, which keeps working as usual — so the slider stays where you leave it until the light changes, and a correction you make today shapes tomorrow. Light levels you never corrected keep the brightness of the factory curve or of the preset you chose. Nothing leaves the phone; there is no network permission.</string>
     <string name="background_title">Work without being opened</string>
     <string name="background_standby">Android postpones the updates of apps nobody opens. Allow LuxAdapt to run in the background and you can forget about it. It never wakes the phone.</string>
     <string name="background_hibernation">One more step: after a few months Android stops apps nobody opens. Tap the button and switch off “Manage app if unused” (older versions: “Remove permissions if app is unused”).</string>
     <string name="background_manual">This system has no such screen. Open the app info of LuxAdapt in system settings and allow unrestricted battery use.</string>
     <string name="background_allow">Allow</string>
+    <string name="preset_label">Starting point: %1$s</string>
+    <string name="preset_title">Starting point</string>
+    <string name="preset_change">Choose a preset</string>
+    <string name="preset_help">How dim the screen is indoors before your corrections shape it. Sunlight stays as the maker set it. A new preset starts learning over; your earlier corrections are kept, and “Factory curve” brings them back.</string>
+    <string-array name="presets">
+        <item>Factory curve</item>
+        <item>Very dark</item>
+        <item>Dark</item>
+        <item>Medium</item>
+        <item>Slightly dimmed</item>
+    </string-array>
+    <string name="stats_preset">Used since the preset was chosen: %1$s.</string>
     <string name="limit_nits">Highest brightness indoors: %1$d nits</string>
     <string name="limit_none">Highest brightness indoors: no limit</string>
     <string name="limit_help">The curve never goes above this indoors, whatever it has learned; in daylight the limit fades out. The slider still works: moving it above the limit lasts until Android drops the correction.</string>

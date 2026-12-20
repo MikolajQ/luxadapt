@@ -30,6 +30,19 @@ weeks' corrections by ×1.2 on average, the factory curve by ×5.1.
   next hour where it differs, at most every 6 hours otherwise. A new curve is not applied within
   10 minutes of a manual correction while the screen is on, because applying it resets the slider.
 
+Until there are three corrections the factory curve stays, unless you pick a preset to start from:
+
+| Preset | 50 lx | Indoor limit |
+|---|---|---|
+| Very dark | 5 nits | 60 nits |
+| Dark | 10 nits | 90 nits |
+| Medium | 20 nits | 130 nits |
+| Slightly dimmed | 40 nits | none |
+
+A preset takes the factory curve's place in the model below 5,000 lx (never brighter than it) and
+starts learning over from that moment. Earlier corrections are kept; going back to the factory
+curve uses them again. The very dark one is what the author's corrections on two phones settled at.
+
 An optional limit caps the curve indoors (up to 1,000 lx) and fades out towards daylight (5,000 lx).
 It changes what is applied, not what is learned.
 
@@ -79,6 +92,10 @@ There are two ways to grant them after installing the app; either one is enough,
    adb shell pm grant io.github.mikolajq.luxadapt android.permission.CONFIGURE_DISPLAY_BRIGHTNESS
    adb shell pm grant io.github.mikolajq.luxadapt android.permission.BRIGHTNESS_SLIDER_USAGE
    ```
+
+The phone's display configuration must give Android the screen brightness in nits
+(`config_screenBrightnessNits`, or a `displayconfig` file with `screenBrightnessMap`). Without it
+Android accepts no custom curve and records no corrections; the app then says so.
 
 ROM builders need neither: built as a privileged app (below), it gets both from
 `aosp/privapp-permissions-luxadapt.xml`.
